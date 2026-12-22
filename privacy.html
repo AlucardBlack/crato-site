@@ -14,7 +14,7 @@
 </head>
 <body>
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: September 15, 2026</p>
+<p class="updated">Last updated: December 22, 2026</p>
 
 <p>
   Crato is an independent, unofficial Android app for browsing and managing your Discogs
@@ -25,14 +25,21 @@
 <h2>Data accessed</h2>
 <p>
   When you sign in, Crato uses Discogs OAuth to access your collection, wantlist, ratings,
-  custom fields, and your profile name and avatar. This data is stored only on your device —
-  Crato has no server of its own and does not collect or transmit it anywhere except back to
-  Discogs when you make a change.
+  custom fields, and your profile name and avatar. This data is stored on your device —
+  Crato has no server of its own. Apart from the requests it makes to Discogs itself, the images it loads from the addresses
+  Discogs returns, and the preview lookups described under Third-party services, it does not
+  transmit this data anywhere.
 </p>
+
+<h2>Stored only on your device</h2>
+<ul>
+  <li><strong>Recent searches:</strong> the list of searches you submit is kept on your device to speed up the next search. What you type into search, and any barcode you scan, is sent to Discogs to get results (see Third-party services), but the saved list itself is never uploaded. It is left out of Android backups and phone-to-phone transfers and is cleared when you log out. You can also remove searches from the search screen.</li>
+  <li><strong>Submission drafts:</strong> drafts of releases that are missing from Discogs are stored on your device. To submit one, you save or copy a CSV and upload it on discogs.com in your browser yourself; Crato does not send it. When you log out, drafts are kept unless you choose to delete them.</li>
+</ul>
 
 <h2>Your Discogs sign-in</h2>
 <p>
-  Your OAuth token is stored encrypted on your device and is never sent anywhere other than
+  Your OAuth access token is stored encrypted on your device and is never sent anywhere other than
   <code>api.discogs.com</code>.
 </p>
 
@@ -44,18 +51,19 @@
 
 <h2>Third-party services</h2>
 <ul>
-  <li><strong>api.discogs.com / www.discogs.com</strong> — your collection, wantlist, and rating data.</li>
-  <li><strong>api.deezer.com and itunes.apple.com</strong> — unauthenticated lookups for 30-second track previews.</li>
-  <li><strong>Google ML Kit</strong> (on-device barcode scanning model) — may send anonymous usage telemetry to Google.</li>
-  <li><strong>Firebase Crashlytics</strong> — crash reports including device model and OS version. No account or collection data is included.</li>
+  <li><strong>api.discogs.com / www.discogs.com</strong> — your collection, wantlist and rating data, and what you search for (the text you type and the barcodes you scan). Requests are made when you use the app and also in the background while you are signed in: about every hour Crato fetches community statistics for up to ten releases from your collection and wantlist; about every week it fetches your collection's value; changes you made while offline (adds, removals, ratings and edits) are sent when a connection is available, and any still waiting are retried each time the app starts; and if you add the home-screen widget, it also refreshes the collection value whenever the value it shows is more than 6 hours old.</li>
+  <li><strong>i.discogs.com</strong> and the other image addresses Discogs returns — cover images and profile pictures are loaded from those addresses, and the servers behind them can see your device's IP address.</li>
+  <li><strong>api.deezer.com and itunes.apple.com</strong> — unauthenticated lookups for 30-second track previews (no sign-in, username or account identifier is sent). A lookup sends a release's barcode numbers (up to three) and, if those find nothing, its first artist and its title; for a master release it sends the artist and title. Lookups run when you open a release or master page, and also, for the hidden vinyl easter egg, once each time the app opens, on its Search screen (unless a suitable clip is already saved on the device, even one from a previous account's collection) and each time you tap the wordmark; each of those lookups first requests a random release from your collection from Discogs and then sends that release's details as above (a tap may look up as many as four random releases; a built-in well-known song is used if your collection is empty). The audio is streamed when a preview plays, and is downloaded in advance for the easter egg, from the address Deezer or Apple returns, so their servers can see your device's IP address and the request.</li>
+  <li><strong>Google ML Kit</strong> (on-device barcode scanning model) — may send Google diagnostics data: device information, the app's package name and version, per-installation identifiers, performance metrics and error codes. Camera frames are not collected.</li>
+  <li><strong>Firebase Crashlytics</strong> — crash reports: stack traces, the app's state at the time of the crash, device model and OS version, and a Crashlytics installation identifier. It also brings Firebase Installations and Sessions data (package name, OS, network type, manufacturer and model, foreground time). Crato adds no account or collection data to crash reports and sets no user id.</li>
 </ul>
 
 <h2>No ads, no analytics, no selling data</h2>
-<p>Crato shows no ads, runs no analytics or advertising SDKs, and does not sell or share your data with anyone.</p>
+<p>Crato shows no ads, runs no analytics or advertising SDKs, and does not sell your data. It shares nothing with anyone beyond the requests described under Third-party services.</p>
 
 <h2 id="deleting">Deleting your data</h2>
 <p>
-  Logging out wipes Crato's local copy of your data from the device. Uninstalling the app
+  Logging out wipes your collection, wantlist, ratings, custom fields, value history, shopping list, activity feed, queued changes, saved views, recent searches and cached cover images from the device, and removes your sign-in. It keeps app settings (theme, currency and similar options, and your default add-to folder), community statistics (such as have/want counts and ratings) keyed by the releases in your collection and wantlist and the release pages you opened, so the device still lists those releases after you log out, and up to four cached preview clips for the easter egg, from releases in your collection (or built-in well-known songs), together with their titles and artist and album names; these stay after you log out and can play for the next account signed in on this device. Submission drafts stay unless you choose to delete them when you log out. Uninstalling the app
   removes everything Crato stored. To revoke Crato's access to your Discogs account entirely,
   visit <a href="https://www.discogs.com/settings/applications">discogs.com/settings/applications</a>.
 </p>
